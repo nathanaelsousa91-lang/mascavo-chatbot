@@ -1,0 +1,72 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@theme inline {
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-chat-bg: var(--chat-bg);
+  --color-bubble-in: var(--bubble-in);
+  --color-bubble-out: var(--bubble-out);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-panel-fg: var(--panel-fg);
+  --color-panel-muted: var(--panel-muted);
+  --color-panel-border: var(--panel-border);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-code-key: var(--code-key);
+  --color-code-str: var(--code-str);
+  --color-code-num: var(--code-num);
+  --font-display: "Fraunces", serif;
+  --font-sans: "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.96 0.02 85);
+  --foreground: oklch(0.25 0.04 150);
+  --card: oklch(0.99 0.01 85);
+  --primary: oklch(0.36 0.07 155);
+  --primary-foreground: oklch(0.97 0.02 85);
+  --accent: oklch(0.6 0.14 40);
+  --accent-foreground: oklch(0.98 0.01 85);
+  --muted: oklch(0.92 0.02 85);
+  --muted-foreground: oklch(0.48 0.03 150);
+  --border: oklch(0.86 0.03 80);
+  --chat-bg: oklch(0.93 0.025 85);
+  --bubble-in: oklch(0.995 0.005 85);
+  --bubble-out: oklch(0.9 0.06 140);
+  --panel: oklch(0.18 0.015 160);
+  --panel-2: oklch(0.23 0.018 160);
+  --panel-fg: oklch(0.93 0.01 85);
+  --panel-muted: oklch(0.65 0.02 150);
+  --panel-border: oklch(0.32 0.02 160);
+  --ok: oklch(0.75 0.15 150);
+  --warn: oklch(0.78 0.14 60);
+  --code-key: oklch(0.75 0.12 40);
+  --code-str: oklch(0.8 0.12 140);
+  --code-num: oklch(0.8 0.1 230);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body { background: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); }
+}
+
+@keyframes pop { from { opacity: 0; transform: translateY(6px) scale(.98) } to { opacity: 1; transform: none } }
+@utility animate-pop { animation: pop .3s ease-out both; }
+@keyframes glow { 0%,100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--warn) 50%, transparent) } 50% { box-shadow: 0 0 0 6px transparent } }
+@utility animate-glow { animation: glow 1.2s ease-in-out infinite; }
